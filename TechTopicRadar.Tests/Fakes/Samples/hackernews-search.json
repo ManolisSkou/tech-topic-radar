@@ -1,0 +1,41 @@
+{
+  "hits": [
+    {
+      "objectID": "17804916",
+      "story_id": 17804916,
+      "title": "Docker cannot be downloaded without logging into Docker Store",
+      "url": "https://github.com/docker/docker.github.io/issues/6910",
+      "points": 1620,
+      "num_comments": 421,
+      "created_at": "2018-08-20T23:03:22Z",
+      "created_at_i": 1534806202,
+      "updated_at": "2026-07-28T02:23:55Z"
+    },
+    {
+      "objectID": "47738883",
+      "story_id": 47738883,
+      "title": "Tell HN: Docker pull fails in Spain due to football Cloudflare block",
+      "points": 1157,
+      "num_comments": 421,
+      "created_at": "2026-04-12T12:28:57Z",
+      "created_at_i": 1775996937,
+      "updated_at": "2026-10-31T21:26:52Z"
+    },
+    {
+      "objectID": "7868791",
+      "story_id": 7868791,
+      "title": "Docker 1.0",
+      "url": "http://blog.docker.com/2014/06/its-here-docker-1-0/",
+      "points": 709,
+      "num_comments": 130,
+      "created_at": "2014-06-09T15:08:54Z",
+      "created_at_i": 1402326534,
+      "updated_at": "2024-09-19T20:57:30Z"
+    }
+  ],
+  "hitsPerPage": 30,
+  "nbHits": 16497,
+  "nbPages": 34,
+  "page": 0,
+  "query": "docker"
+}

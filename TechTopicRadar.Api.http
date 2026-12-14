@@ -1,0 +1,79 @@
+# Requests for every endpoint. They work in Visual Studio and in the VS Code REST Client extension.
+#
+# Start the application first:
+#   dotnet run --project TechTopicRadar.Api --launch-profile https
+#
+# The token request reads the demo user's password from the environment variable
+# DemoUser__Password, so the password is not written in this file. Set the variable before you
+# open the editor. Send the "login" request once; the requests after it use the token it returned.
+
+@baseUrl = https://localhost:7107
+
+###
+# Health check. Needs no token.
+GET {{baseUrl}}/health
+
+###
+# Get a token. It is valid for 60 minutes. At most 5 requests per minute.
+# @name login
+POST {{baseUrl}}/api/auth/token
+Content-Type: application/json
+
+{
+  "username": "demo",
+  "password": "{{$processEnv DemoUser__Password}}"
+}
+
+###
+# Search a topic. Default: newest first, 20 items.
+GET {{baseUrl}}/api/aggregation?topic=docker
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+###
+# Most relevant first. This order mixes all three sources.
+GET {{baseUrl}}/api/aggregation?topic=docker&sortBy=Relevance
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+###
+# Most popular first. News has no popularity and comes last.
+GET {{baseUrl}}/api/aggregation?topic=kubernetes&sortBy=Popularity&pageSize=10
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+###
+# One category inside a date range. A "to" without a time covers that whole day.
+GET {{baseUrl}}/api/aggregation?topic=docker&category=News&from=2026-12-01&to=2026-12-13
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+###
+# Oldest first, second page of five.
+GET {{baseUrl}}/api/aggregation?topic=docker&descending=false&page=2&pageSize=5
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+###
+# A topic of two words. An item that mentions one of them scores 0.5.
+GET {{baseUrl}}/api/aggregation?topic=machine%20learning&sortBy=Relevance
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+###
+# Invalid parameters: 400 with one entry per parameter.
+GET {{baseUrl}}/api/aggregation?topic=docker&page=0&sortBy=size
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+###
+# No token: 401.
+GET {{baseUrl}}/api/aggregation?topic=docker
+
+###
+# Wrong password: 401.
+POST {{baseUrl}}/api/auth/token
+Content-Type: application/json
+
+{
+  "username": "demo",
+  "password": "wrong"
+}
+
+###
+# Request statistics for every external API.
+GET {{baseUrl}}/api/statistics
+Authorization: Bearer {{login.response.body.$.accessToken}}

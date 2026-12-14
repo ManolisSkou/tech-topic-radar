@@ -1,0 +1,58 @@
+{
+  "status": "ok",
+  "totalResults": 4,
+  "articles": [
+    {
+      "source": {
+        "id": null,
+        "name": "Example Tech Daily"
+      },
+      "author": null,
+      "title": "Five ways to shrink your Docker images",
+      "description": "Smaller images build faster and start sooner. Five habits that make the difference.",
+      "url": "https://example.com/news/shrink-docker-images",
+      "urlToImage": "https://example.com/images/shrink-docker-images.png",
+      "publishedAt": "2026-12-13T09:30:00Z",
+      "content": "Smaller images build faster and start sooner. Five habits that make the difference… [+1840 chars]"
+    },
+    {
+      "source": {
+        "id": null,
+        "name": "Example Wire"
+      },
+      "author": null,
+      "title": "Why Docker image scanning belongs in every pipeline",
+      "description": null,
+      "url": "https://example.com/news/docker-image-scanning",
+      "urlToImage": null,
+      "publishedAt": "2026-12-12T16:05:00Z",
+      "content": "Scanning images when they are built catches known vulnerabilities before they ship… [+1530 chars]"
+    },
+    {
+      "source": {
+        "id": null,
+        "name": "[Removed]"
+      },
+      "author": null,
+      "title": "[Removed]",
+      "description": "[Removed]",
+      "url": "https://removed.com",
+      "urlToImage": null,
+      "publishedAt": "1970-01-01T00:00:00Z",
+      "content": "[Removed]"
+    },
+    {
+      "source": {
+        "id": null,
+        "name": "Example Dev Weekly"
+      },
+      "author": null,
+      "title": "Kubernetes or Docker Swarm: choosing an orchestrator for a small team",
+      "description": "A comparison of the two orchestrators for teams that run only a handful of services.",
+      "url": "https://example.com/news/kubernetes-or-swarm",
+      "urlToImage": "https://example.com/images/orchestrators.png",
+      "publishedAt": "2026-12-11T07:45:00Z",
+      "content": "A comparison of the two orchestrators for teams that run only a handful of services… [+2210 chars]"
+    }
+  ]
+}
